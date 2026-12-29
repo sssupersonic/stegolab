@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import shutil
+import tempfile
 from pathlib import Path
 
 from docx import Document
@@ -14,7 +15,7 @@ from docx.text.paragraph import Paragraph
 ROOT = Path(__file__).resolve().parents[1]
 FINAL_DOCX = ROOT / "docs" / "paper" / "基于LSB与DCT的图像信息隐藏及轻量深度学习检测研究与实现_论文模板终稿.docx"
 CH06_MD = ROOT / "docs" / "paper" / "chapters" / "ch06_conclusion.md"
-WORK_DOCX = Path(r"D:\CodexHome\tmp\paper_work\ch06_summary_work.docx")
+WORK_DOCX = Path(tempfile.gettempdir()) / "paper_work" / "ch06_summary_work.docx"
 
 
 def insert_paragraph_after(paragraph: Paragraph, text: str = "", style: str | None = None) -> Paragraph:

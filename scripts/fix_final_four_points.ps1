@@ -10,7 +10,7 @@ $paperDir = Join-Path $root "docs\paper"
 $refPath = Join-Path $paperDir "chapters\ch07_references.md"
 $ackPath = Join-Path $paperDir "chapters\ch08_acknowledgements.md"
 $appendixPath = Join-Path $paperDir "chapters\ch09_appendix.md"
-$workDir = "D:\CodexHome\tmp\paper_final_four_points"
+$workDir = Join-Path $env:TEMP "paper_final_four_points"
 New-Item -ItemType Directory -Force -Path $workDir | Out-Null
 $workDocx = Join-Path $workDir "paper_work.docx"
 $workPdf = Join-Path $workDir "paper_work.pdf"

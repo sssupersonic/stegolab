@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 import shutil
+import tempfile
 from pathlib import Path
 
 from docx import Document
@@ -14,7 +15,7 @@ from docx.text.paragraph import Paragraph
 
 ROOT = Path(__file__).resolve().parents[1]
 FINAL_DOCX = ROOT / "docs" / "paper" / "基于LSB与DCT的图像信息隐藏及轻量深度学习检测研究与实现_论文模板终稿.docx"
-WORK_DOCX = Path(r"D:\CodexHome\tmp\paper_work\final_user_fixes_work.docx")
+WORK_DOCX = Path(tempfile.gettempdir()) / "paper_work" / "final_user_fixes_work.docx"
 REFERENCES_MD = ROOT / "docs" / "paper" / "chapters" / "ch07_references.md"
 APPENDIX_MD = ROOT / "docs" / "paper" / "chapters" / "ch09_appendix.md"
 

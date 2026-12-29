@@ -124,7 +124,7 @@ if (-not (Test-Path $metadataPath)) {
 }
 $metadata = Get-Content $metadataPath -Encoding UTF8 | ConvertFrom-Json
 
-$workDir = "D:\CodexHome\tmp\paper_finalize"
+$workDir = Join-Path $env:TEMP "paper_finalize"
 New-Item -ItemType Directory -Force -Path $workDir | Out-Null
 $workDocx = Join-Path $workDir "paper_final_work.docx"
 $workPdf = Join-Path $workDir "paper_final_work.pdf"
