@@ -8,7 +8,9 @@
 
 `src/` 是核心实现，`scripts/` 包含实验与桌面 GUI 入口，`webapp/`、`cloud_backend/` 和 `miniprogram/` 分别提供 Web、后端及微信小程序相关实现。
 
-`outputs/models/` 保存选取的模型产物，`outputs/tables/` 保存实验表格。原始数据集、论文材料、缓存和其他生成文件未纳入此副本。
+`outputs/models/` 保存选取的模型产物，`outputs/tables/` 保存实验表格，`outputs/figures/deep_learning/` 保存相关图件。`论文终稿和答辩ppt留档/` 包含终稿、答辩 PPT 和系统程序归档说明。原始数据集、缓存及其他生成文件未纳入此副本。
+
+部分论文处理脚本引用较早的格式终稿，本次未运行；归档说明中的绝对路径记录的是原环境。
 
 ## 环境与运行
 
