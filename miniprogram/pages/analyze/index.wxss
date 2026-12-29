@@ -1,0 +1,3 @@
+.panel-title--small {
+  margin-top: 20rpx;
+}

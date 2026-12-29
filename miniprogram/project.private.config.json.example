@@ -1,0 +1,6 @@
+{
+  "projectname": "stegolab-public-release-local",
+  "setting": {
+    "compileHotReLoad": true
+  }
+}

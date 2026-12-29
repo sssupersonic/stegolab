@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/about/index",
+    "pages/embed/index",
+    "pages/analyze/index",
+    "pages/extract/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "StegoLab",
+    "navigationBarBackgroundColor": "#f4efe4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#efe8da",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

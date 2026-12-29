@@ -1,0 +1,31 @@
+[project]
+name = "stegolab"
+version = "0.1.0"
+description = "Graduation design project skeleton for image steganography and steganalysis."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "opencv-python",
+  "matplotlib",
+  "pillow",
+  "fastapi",
+  "pydantic",
+  "scikit-image",
+  "scikit-learn",
+  "tqdm",
+  "python-docx",
+  "torch",
+  "torchvision",
+  "uvicorn",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,13 @@
+numpy
+opencv-python
+matplotlib
+Pillow
+fastapi
+pydantic
+scikit-image
+scikit-learn
+tqdm
+python-docx
+torch
+torchvision
+uvicorn

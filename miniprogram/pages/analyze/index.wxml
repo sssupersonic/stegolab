@@ -1,0 +1,103 @@
+<view class="page-shell">
+  <view class="hero">
+    <text class="eyebrow">StegoLab Public Release</text>
+    <text class="hero-title">隐写检测</text>
+    <text class="hero-subtitle">优先校验本小程序协议，再结合模型分析和传统统计给出最终结论。</text>
+  </view>
+
+  <view class="nav-strip">
+    <view class="nav-pill" data-path="/pages/about/index" bindtap="goPage">首页</view>
+    <view class="nav-pill" data-path="/pages/embed/index" bindtap="goPage">隐写嵌入</view>
+    <view class="nav-pill nav-pill--active">隐写检测</view>
+    <view class="nav-pill" data-path="/pages/extract/index" bindtap="goPage">隐写提取</view>
+  </view>
+
+  <view class="panel">
+    <text class="panel-title">上传原图</text>
+    <text class="panel-subtitle">建议使用微信原图，不要先压缩、裁剪或转发，以免影响分析与提取判断。</text>
+    <view class="button-row">
+      <button class="primary-btn" loading="{{busy}}" disabled="{{busy}}" bindtap="handleSelectImage">选择原图</button>
+      <button class="secondary-btn" loading="{{busy}}" disabled="{{busy}}" bindtap="handleAnalyze">开始分析</button>
+    </view>
+    <image wx:if="{{imageLocalPath}}" class="preview-image" src="{{imageLocalPath}}" mode="aspectFit" />
+    <text wx:if="{{filename}}" class="meta-text">当前图片：{{filename}}</text>
+    <text wx:if="{{errorMessage}}" class="error-text">{{errorMessage}}</text>
+  </view>
+
+  <view wx:if="{{result}}" class="panel">
+    <text class="panel-title">分析结果</text>
+    <text class="success-text">{{result.result_summary}}</text>
+    <view class="metric-grid">
+      <view class="metric-card">
+        <text class="metric-label">最终标签</text>
+        <text class="metric-value">{{result.predicted_label}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">模型原判</text>
+        <text class="metric-value">{{result.model_predicted_label}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">融合置信度</text>
+        <text class="metric-value">{{result.confidence_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">协议校验</text>
+        <text class="metric-value">{{result.validated_algorithm_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">阶段一分数</text>
+        <text class="metric-value">{{result.presence_score_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">阶段二分数</text>
+        <text class="metric-value">{{result.family_score_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">算法置信度</text>
+        <text class="metric-value">{{result.algorithm_confidence_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">联合置信度</text>
+        <text class="metric-value">{{result.joint_confidence_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">RS 分数</text>
+        <text class="metric-value">{{result.rs_lsb_score_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">Chi-square 分数</text>
+        <text class="metric-value">{{result.chi_square_lsb_score_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">LSB 传统支持</text>
+        <text class="metric-value">{{result.traditional_lsb_support_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">校验来源</text>
+        <text class="metric-value">{{result.validation_source_text}}</text>
+      </view>
+    </view>
+
+    <view class="button-row">
+      <text wx:if="{{result.can_attempt_extract}}" class="status-badge">建议尝试提取</text>
+      <text wx:else class="status-badge status-badge--warn">建议谨慎提取</text>
+    </view>
+    <text wx:if="{{result.gate_reason}}" class="warning-text">门控原因：{{result.gate_reason}}</text>
+
+    <text class="panel-title panel-title--small">融合后三类分数</text>
+    <view class="metric-grid">
+      <view wx:for="{{result.probability_rows}}" wx:key="label" class="prob-card">
+        <text class="prob-label">{{item.label}}</text>
+        <text class="prob-value">{{item.value}}</text>
+      </view>
+    </view>
+
+    <text class="panel-title panel-title--small">模型原始三类分数</text>
+    <view class="metric-grid">
+      <view wx:for="{{result.model_probability_rows}}" wx:key="label" class="prob-card">
+        <text class="prob-label">{{item.label}}</text>
+        <text class="prob-value">{{item.value}}</text>
+      </view>
+    </view>
+  </view>
+</view>

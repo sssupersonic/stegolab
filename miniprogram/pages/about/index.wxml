@@ -1,0 +1,104 @@
+<view class="page-shell">
+  <view class="hero">
+    <text class="eyebrow">StegoLab Public Release</text>
+    <text class="hero-title">首页</text>
+    <text class="hero-subtitle">
+      使用前请优先阅读图片格式说明。PNG 原图、小尺寸图片和未被转发压缩的图片更适合隐写嵌入、检测和提取。
+    </text>
+  </view>
+
+  <view class="nav-strip">
+    <view class="nav-pill nav-pill--active">首页</view>
+    <view class="nav-pill" data-path="/pages/embed/index" bindtap="goPage">隐写嵌入</view>
+    <view class="nav-pill" data-path="/pages/analyze/index" bindtap="goPage">隐写检测</view>
+    <view class="nav-pill" data-path="/pages/extract/index" bindtap="goPage">隐写提取</view>
+  </view>
+
+  <view class="panel">
+    <text class="panel-title">如何使用</text>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">隐写嵌入：输入文本、选择 LSB 或 DCT、上传图片后生成结果图。建议保存后立刻到“隐写提取”页做一次闭环验证。</text>
+    </view>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">隐写检测：上传图片后，系统会优先进行协议校验，并结合模型和传统统计分数判断是否为本小程序生成的隐写图。</text>
+    </view>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">隐写提取：上传疑似载密图像，系统会做协议头与 CRC 校验；只有通过校验的内容才会显示。</text>
+    </view>
+  </view>
+
+  <view class="panel">
+    <text class="panel-title">图片建议</text>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">优先上传 PNG 原图。PNG 更适合无损处理，也更利于嵌入后保存和再次提取。</text>
+    </view>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">照片大小请尽可能小。大图会增加云端处理时间，也更容易触发微信云托管响应大小或超时限制。</text>
+    </view>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">一般来说，手机截图通常是 PNG 格式，比较适合用于 LSB 演示；相册照片如果是 JPG，建议先换较小图片或使用截图类图片测试。</text>
+    </view>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">请尽量使用“原图”，不要先压缩、裁剪、二次保存或转发后再上传，否则可能影响检测与提取。</text>
+    </view>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">照片类、纹理复杂的图片优先尝试 DCT；图标、界面截图、插画、纯色区域较多的图片更适合 LSB。</text>
+    </view>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">如果结果图过大，系统会自动缩小工作图后再嵌入；极端情况下仍可能因为微信响应限制而失败，此时建议换更小或更简单的图片。</text>
+    </view>
+  </view>
+
+  <view class="panel">
+    <text class="panel-title">功能限制</text>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">隐写检测提供的是概率、协议校验和置信度，不保证任意图片都存在隐写内容，也不等同于司法或取证结论。</text>
+    </view>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">隐写提取只展示通过协议校验的内容，普通图片即使被模型误判，也不会直接显示未校验文本。</text>
+    </view>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">LSB 对有损压缩非常敏感；DCT 在压缩、裁剪、缩放、平台转发后也可能失效。请尽量保留原始结果图再做提取。</text>
+    </view>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">为了适配微信环境，部分大图会在嵌入阶段自动缩放或裁边，因此结果图尺寸可能与原图不同。</text>
+    </view>
+  </view>
+
+  <view class="panel">
+    <text class="panel-title">隐私与数据说明</text>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">本小程序会调用图片选择、上传与云端处理能力，仅用于当前这一次检测、提取或嵌入任务。</text>
+    </view>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">上传的图片会被云端短时访问，用于算法推理、协议校验和结果生成，不用于与当前任务无关的用途。</text>
+    </view>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">建议在云存储中配置短周期清理策略，只保留演示和排障所需的最短时长。</text>
+    </view>
+  </view>
+
+  <view class="panel">
+    <text class="panel-title">合规提示</text>
+    <view class="list-row">
+      <view class="list-dot"></view>
+      <text class="list-text">请仅将本工具用于课程实验、科研演示、算法学习和安全分析，不要用于规避平台规则或任何违法违规场景。</text>
+    </view>
+  </view>
+</view>

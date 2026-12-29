@@ -1,0 +1,90 @@
+<view class="page-shell">
+  <view class="hero">
+    <text class="eyebrow">PNG Preferred</text>
+    <text class="hero-title">隐写嵌入</text>
+    <text class="hero-subtitle">公开版统一导出 PNG。建议使用较小图片；DCT 会优先使用可自校验通过的参数档位。</text>
+  </view>
+
+  <view class="nav-strip">
+    <view class="nav-pill" data-path="/pages/about/index" bindtap="goPage">首页</view>
+    <view class="nav-pill nav-pill--active">隐写嵌入</view>
+    <view class="nav-pill" data-path="/pages/analyze/index" bindtap="goPage">隐写检测</view>
+    <view class="nav-pill" data-path="/pages/extract/index" bindtap="goPage">隐写提取</view>
+  </view>
+
+  <view class="panel">
+    <text class="panel-title">嵌入设置</text>
+    <text class="field-label">算法</text>
+    <radio-group class="radio-row" bindchange="handleAlgorithmChange">
+      <label class="radio-chip">
+        <radio value="lsb" checked="{{algorithm === 'lsb'}}" />LSB
+      </label>
+      <label class="radio-chip">
+        <radio value="dct" checked="{{algorithm === 'dct'}}" />DCT
+      </label>
+    </radio-group>
+
+    <text class="field-label" style="margin-top: 18rpx;">消息正文</text>
+    <textarea
+      class="text-area"
+      maxlength="-1"
+      placeholder="请输入要嵌入的 UTF-8 文本消息。"
+      value="{{message}}"
+      bindinput="handleMessageInput"
+    />
+
+    <view class="button-row">
+      <button class="primary-btn" loading="{{busy}}" disabled="{{busy}}" bindtap="handleSelectImage">选择原图</button>
+      <button class="secondary-btn" loading="{{busy}}" disabled="{{busy}}" bindtap="handleEmbed">开始嵌入</button>
+    </view>
+    <image wx:if="{{imageLocalPath}}" class="preview-image" src="{{imageLocalPath}}" mode="aspectFit" />
+    <text wx:if="{{filename}}" class="meta-text">当前图片：{{filename}}</text>
+    <text wx:if="{{errorMessage}}" class="error-text">{{errorMessage}}</text>
+  </view>
+
+  <view wx:if="{{result}}" class="panel">
+    <text class="panel-title">嵌入结果</text>
+    <image class="result-image" src="{{resultImagePath}}" mode="aspectFit" />
+    <view class="button-row">
+      <button class="ghost-btn" bindtap="handleSaveImage">保存结果图</button>
+    </view>
+
+    <view class="metric-grid">
+      <view class="metric-card">
+        <text class="metric-label">原始消息字节</text>
+        <text class="metric-value">{{result.payload_bytes_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">协议包字节</text>
+        <text class="metric-value">{{result.stored_payload_bytes_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">可用容量</text>
+        <text class="metric-value">{{result.capacity_bytes_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">公版消息容量</text>
+        <text class="metric-value">{{result.message_capacity_bytes_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">PSNR</text>
+        <text class="metric-value">{{result.psnr_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">SSIM</text>
+        <text class="metric-value">{{result.ssim_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">DCT quant step</text>
+        <text class="metric-value">{{result.quantization_step_text}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">DCT repetition</text>
+        <text class="metric-value">{{result.repetition_text}}</text>
+      </view>
+    </view>
+
+    <text class="success-text">回读验证：{{result.recovered_text}}</text>
+    <text wx:for="{{result.warnings}}" wx:key="*this" class="warning-text">{{item}}</text>
+  </view>
+</view>

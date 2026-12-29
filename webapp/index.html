@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StegoLab Public Web</title>
+    <meta
+      name="description"
+      content="图像隐写分析、自动提取与嵌入演示网页。"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">StegoLab Public Web</p>
+          <h1>图像隐写分析与嵌入演示站</h1>
+          <p class="hero-text">
+            公网版保留 AI 检测、自动提取、隐写嵌入三条主功能，直接复用现有
+            FastAPI 后端与模型推理链路，便于在手机浏览器和桌面浏览器中直接演示。
+          </p>
+        </div>
+        <div class="hero-status">
+          <span class="status-label">后端状态</span>
+          <span id="health-pill" class="status-pill status-pending">正在检查</span>
+          <p id="health-detail" class="status-detail">等待服务响应。</p>
+        </div>
+      </header>
+
+      <nav class="tab-bar" aria-label="Primary">
+        <button class="tab-button is-active" data-tab-target="analyze-panel">AI 检测</button>
+        <button class="tab-button" data-tab-target="extract-panel">自动提取</button>
+        <button class="tab-button" data-tab-target="embed-panel">隐写嵌入</button>
+        <button class="tab-button" data-tab-target="about-panel">说明 / 限制</button>
+      </nav>
+
+      <main class="panel-stack">
+        <section id="analyze-panel" class="tool-panel is-active" data-tab-panel>
+          <div class="section-heading">
+            <h2>AI 检测</h2>
+            <p>上传一张图片，查看 cover / LSB / DCT 概率、阈值结果与拒识原因。</p>
+          </div>
+          <form id="analyze-form" class="tool-form">
+            <label class="file-picker">
+              <span>选择待分析图片</span>
+              <input id="analyze-file" type="file" accept="image/*" />
+            </label>
+            <div class="preview-card">
+              <img id="analyze-preview" alt="Analyze preview" hidden />
+              <div id="analyze-empty" class="preview-empty">尚未选择图片</div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="primary-button">开始分析</button>
+            </div>
+          </form>
+          <div id="analyze-feedback" class="feedback-block" hidden></div>
+          <div id="analyze-result" class="result-card" hidden></div>
+        </section>
+
+        <section id="extract-panel" class="tool-panel" data-tab-panel>
+          <div class="section-heading">
+            <h2>自动提取</h2>
+            <p>先做 AI 分析，再尝试协议校验；只有通过校验时才展示正文。</p>
+          </div>
+          <form id="extract-form" class="tool-form">
+            <label class="file-picker">
+              <span>选择待提取图片</span>
+              <input id="extract-file" type="file" accept="image/*" />
+            </label>
+            <div class="preview-card">
+              <img id="extract-preview" alt="Extract preview" hidden />
+              <div id="extract-empty" class="preview-empty">尚未选择图片</div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="primary-button">开始提取</button>
+            </div>
+          </form>
+          <div id="extract-feedback" class="feedback-block" hidden></div>
+          <div id="extract-result" class="result-card" hidden></div>
+        </section>
+
+        <section id="embed-panel" class="tool-panel" data-tab-panel>
+          <div class="section-heading">
+            <h2>隐写嵌入</h2>
+            <p>将文本嵌入原图，输出 PNG 结果图和容量 / 质量指标。</p>
+          </div>
+          <form id="embed-form" class="tool-form">
+            <label class="file-picker">
+              <span>选择原图</span>
+              <input id="embed-file" type="file" accept="image/*" />
+            </label>
+            <div class="preview-card">
+              <img id="embed-preview" alt="Embed preview" hidden />
+              <div id="embed-empty" class="preview-empty">尚未选择图片</div>
+            </div>
+            <label class="field-block">
+              <span>待嵌入文本</span>
+              <textarea
+                id="embed-message"
+                rows="5"
+                placeholder="请输入 UTF-8 文本消息"
+              ></textarea>
+            </label>
+            <div class="field-grid">
+              <label class="field-block">
+                <span>算法</span>
+                <select id="embed-algorithm">
+                  <option value="lsb">LSB</option>
+                  <option value="dct">DCT</option>
+                </select>
+              </label>
+              <label class="field-block">
+                <span>DCT quantization_step</span>
+                <input id="embed-quantization" type="number" step="1" value="40" />
+              </label>
+              <label class="field-block">
+                <span>DCT repetition</span>
+                <input id="embed-repetition" type="number" step="2" value="7" min="1" />
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="primary-button">开始嵌入</button>
+            </div>
+          </form>
+          <div id="embed-feedback" class="feedback-block" hidden></div>
+          <div id="embed-result" class="result-card" hidden></div>
+        </section>
+
+        <section id="about-panel" class="tool-panel" data-tab-panel>
+          <div class="section-heading">
+            <h2>说明 / 限制</h2>
+            <p>本页用于答辩演示与公网访问说明，不替代完整安全产品。</p>
+          </div>
+          <div class="about-grid">
+            <article class="about-card">
+              <h3>功能定位</h3>
+              <p>
+                本站聚焦图像隐写教学、研究展示和算法演示。在线版本保留 AI
+                检测、自动提取和隐写嵌入三条主流程。
+              </p>
+            </article>
+            <article class="about-card">
+              <h3>输出规则</h3>
+              <p>
+                自动提取默认遵循“分析先行、校验后展示”。即使模型判断为可疑，
+                只有协议头与 CRC 校验通过时才展示正文。
+              </p>
+            </article>
+            <article class="about-card">
+              <h3>图片建议</h3>
+              <p>
+                请优先上传原始图片。LSB 对压缩极其敏感，DCT 也可能因缩放、
+                裁剪、平台转发而降低可提取性。
+              </p>
+            </article>
+            <article class="about-card">
+              <h3>公网部署</h3>
+              <p>
+                第一版默认基于服务器公网 IP 直接访问，不要求域名与 HTTPS；
+                后续若需要更正式的对外展示，可在二期补充。
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
