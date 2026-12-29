@@ -1,0 +1,19 @@
+[
+  {
+    "image_path": "outputs\\figures\\lsb_demo_picsum.png",
+    "predicted_label": "lsb",
+    "confidence": 0.501577,
+    "presence_score": 0.905473,
+    "family_score": 0.446061,
+    "algorithm_confidence": 0.553939,
+    "joint_confidence": 0.501577,
+    "should_extract": true,
+    "extracted_bytes": 54,
+    "extracted_text": "这是彩色公开数据集上的LSB正式版演示。",
+    "hex_preview": "e8 bf 99 e6 98 af e5 bd a9 e8 89 b2 e5 85 ac e5 bc 80 e6 95 b0 e6 8d ae e9 9b 86 e4 b8 8a e7 9a 84 4c 53 42 e6 ad a3 e5 bc 8f e7 89 88 e6 bc 94",
+    "extraction_error": "",
+    "probability_cover": 0.094527,
+    "probability_lsb": 0.501577,
+    "probability_dct": 0.403896
+  }
+]

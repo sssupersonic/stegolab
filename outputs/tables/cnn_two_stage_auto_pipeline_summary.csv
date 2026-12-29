@@ -1,0 +1,2 @@
+﻿tag,presence_threshold,family_threshold,test_accuracy,test_macro_f1,test_macro_auc_ovr
+cnn_two_stage_auto_pipeline,0.920000,0.460000,0.622222,0.632353,0.742222

@@ -1,0 +1,22 @@
+{
+  "paired_images": 100,
+  "mask": [
+    1,
+    0,
+    0,
+    1
+  ],
+  "group_shape": [
+    2,
+    2
+  ],
+  "score_direction": "raw",
+  "roc_auc": 0.9535,
+  "best_threshold": 0.19421828907311678,
+  "best_accuracy": 0.925,
+  "mean_cover_score": 0.06625089605096558,
+  "mean_stego_score": 0.39281860959605075,
+  "positive_predictions": 99,
+  "csv_path": "E:\\毕设\\outputs\\tables\\rs_lsb_picsum_detect_scores.csv",
+  "figure_path": "E:\\毕设\\outputs\\figures\\rs_lsb_picsum_detect.png"
+}

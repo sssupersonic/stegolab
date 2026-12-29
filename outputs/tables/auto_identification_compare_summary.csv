@@ -1,0 +1,3 @@
+﻿scheme,description,test_accuracy,test_macro_f1,test_macro_auc
+direct_multiclass,cover/lsb/dct direct classifier (raw_rgb),0.666667,0.555556,0.834074
+two_stage_pipeline,cover-vs-stego + lsb-vs-dct + extractor,0.622222,0.632353,0.742222

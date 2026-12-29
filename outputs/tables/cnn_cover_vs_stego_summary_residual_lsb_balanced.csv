@@ -1,0 +1,2 @@
+﻿tag,dataset,preprocess_mode,num_triplets,best_epoch,test_auc,test_accuracy,best_accuracy,best_threshold,cover_mean_score,stego_mean_score,lsb_mean_score,dct_mean_score
+cnn_cover_vs_stego_picsum_residual_lsb_balanced,Picsum-100 cover vs mixed stego,residual_lsb,100,14,0.746667,0.711111,0.733333,0.831877,0.805378,0.945922,0.952800,0.939043

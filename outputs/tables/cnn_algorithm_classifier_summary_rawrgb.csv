@@ -1,0 +1,2 @@
+﻿tag,dataset,preprocess_mode,num_triplets,best_epoch,test_accuracy,test_macro_f1,test_macro_auc_ovr
+cnn_algorithm_classifier_picsum_rawrgb,Picsum-100 cover/LSB/DCT triplets,raw_rgb,100,19,0.666667,0.555556,0.834074

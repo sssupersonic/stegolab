@@ -1,0 +1,12 @@
+{
+  "paired_images": 100,
+  "score_direction": "raw",
+  "roc_auc": 0.5545,
+  "best_threshold": 6.95552930812878e-26,
+  "best_accuracy": 0.555,
+  "mean_cover_score": 0.05056079907783015,
+  "mean_stego_score": 0.06383845967962752,
+  "positive_predictions": 159,
+  "csv_path": "E:\\毕设\\outputs\\tables\\chi_square_dct_picsum_detect_scores.csv",
+  "figure_path": "E:\\毕设\\outputs\\figures\\chi_square_dct_picsum_detect.png"
+}

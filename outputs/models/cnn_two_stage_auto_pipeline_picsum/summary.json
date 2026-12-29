@@ -1,0 +1,108 @@
+{
+  "tag": "cnn_two_stage_auto_pipeline",
+  "presence_checkpoint": "outputs\\models\\cnn_cover_vs_stego_picsum_residual_lsb\\best_model.pt",
+  "family_checkpoint": "outputs\\models\\cnn_lsb_vs_dct_picsum\\best_model.pt",
+  "split_csv": "E:\\毕设\\outputs\\models\\cnn_cover_vs_stego_picsum_residual_lsb\\split_records.csv",
+  "cover_dir": "outputs\\datasets\\picsum_rgb_128_100",
+  "lsb_dir": "outputs\\figures\\lsb_batch_picsum_detect",
+  "dct_dir": "outputs\\figures\\dct_batch_picsum_detect",
+  "presence_threshold": 0.9199999999999999,
+  "family_threshold": 0.45999999999999996,
+  "class_names": [
+    "cover",
+    "lsb",
+    "dct"
+  ],
+  "val": {
+    "count": 45,
+    "accuracy": 0.8,
+    "macro_f1": 0.7931274131274132,
+    "macro_auc_ovr": 0.8585185185185186,
+    "confusion_matrix": [
+      [
+        8,
+        7,
+        0
+      ],
+      [
+        0,
+        15,
+        0
+      ],
+      [
+        2,
+        0,
+        13
+      ]
+    ],
+    "per_class_metrics": [
+      {
+        "class_name": "cover",
+        "precision": 0.8,
+        "recall": 0.5333333333333333,
+        "f1": 0.64,
+        "support": 15
+      },
+      {
+        "class_name": "lsb",
+        "precision": 0.6818181818181818,
+        "recall": 1.0,
+        "f1": 0.8108108108108109,
+        "support": 15
+      },
+      {
+        "class_name": "dct",
+        "precision": 1.0,
+        "recall": 0.8666666666666667,
+        "f1": 0.9285714285714286,
+        "support": 15
+      }
+    ]
+  },
+  "test": {
+    "count": 45,
+    "accuracy": 0.6222222222222222,
+    "macro_f1": 0.6323529411764706,
+    "macro_auc_ovr": 0.7422222222222222,
+    "confusion_matrix": [
+      [
+        8,
+        7,
+        0
+      ],
+      [
+        4,
+        11,
+        0
+      ],
+      [
+        5,
+        1,
+        9
+      ]
+    ],
+    "per_class_metrics": [
+      {
+        "class_name": "cover",
+        "precision": 0.47058823529411764,
+        "recall": 0.5333333333333333,
+        "f1": 0.5,
+        "support": 15
+      },
+      {
+        "class_name": "lsb",
+        "precision": 0.5789473684210527,
+        "recall": 0.7333333333333333,
+        "f1": 0.6470588235294117,
+        "support": 15
+      },
+      {
+        "class_name": "dct",
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.7499999999999999,
+        "support": 15
+      }
+    ]
+  }
+}

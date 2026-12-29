@@ -1,0 +1,5 @@
+﻿detector,method,dataset,roc_auc,best_accuracy,mean_cover_score,mean_stego_score,note
+RS,LSB,Picsum-100,0.9535,0.9250,0.0663,0.3928,payload_rate_0.3
+RS,DCT,Picsum-100,0.6390,0.6450,0.0663,0.1088,payload_rate_0.3
+Chi-square,LSB,Picsum-100,0.6794,0.6700,0.0506,0.1055,payload_rate_0.3
+Chi-square,DCT,Picsum-100,0.5545,0.5550,0.0506,0.0638,payload_rate_0.3

@@ -1,0 +1,19 @@
+[
+  {
+    "image_path": "outputs\\figures\\dct_demo_picsum.png",
+    "predicted_label": "dct",
+    "confidence": 0.470598,
+    "presence_score": 0.91551,
+    "family_score": 0.514028,
+    "algorithm_confidence": 0.514028,
+    "joint_confidence": 0.470598,
+    "should_extract": true,
+    "extracted_bytes": 17,
+    "extracted_text": "DCT demo message.",
+    "hex_preview": "44 43 54 20 64 65 6d 6f 20 6d 65 73 73 61 67 65 2e",
+    "extraction_error": "",
+    "probability_cover": 0.08449,
+    "probability_lsb": 0.444913,
+    "probability_dct": 0.470598
+  }
+]

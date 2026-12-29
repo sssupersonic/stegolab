@@ -1,0 +1,2 @@
+﻿method,dataset,seeds,runs,crop_size,learning_rate,preprocess_mode,test_auc_mean,test_auc_std,test_accuracy_mean,test_accuracy_std,best_accuracy_mean,best_accuracy_std,note
+LSB,Picsum-100,"2026,2027,2028",3,128,0.001,residual_lsb,0.8370370370370371,0.05555061706445241,0.5777777777777777,0.01571348402636772,0.8,0.04714045207910316,picsum_color_mainline

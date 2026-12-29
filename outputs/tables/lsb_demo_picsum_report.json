@@ -1,0 +1,13 @@
+{
+  "cover_path": "E:\\毕设\\outputs\\datasets\\picsum_rgb_128_100\\00000_picsum_0.png",
+  "stego_path": "E:\\毕设\\outputs\\figures\\lsb_demo_picsum.png",
+  "payload_bytes": 54,
+  "embedded_bits": 464,
+  "changed_values": 236,
+  "capacity_bytes": 6140,
+  "psnr": 71.31709551913202,
+  "ssim": 0.9999873270667141,
+  "recovered_message": "这是彩色公开数据集上的LSB正式版演示。",
+  "byte_accuracy": 1.0,
+  "bit_error_rate": 0.0
+}

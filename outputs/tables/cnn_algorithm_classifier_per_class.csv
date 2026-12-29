@@ -1,0 +1,4 @@
+﻿class_index,class_name,precision,recall,f1,support,auc_ovr
+0,cover,0.0,0.0,0.0,15,0.7
+1,lsb,0.3333333333333333,1.0,0.5,15,0.6766666666666666
+2,dct,0.0,0.0,0.0,15,0.4888888888888889

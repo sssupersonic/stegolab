@@ -1,0 +1,4 @@
+﻿experiment,method,dataset,seed,num_pairs,crop_size,learning_rate,preprocess_mode,best_epoch,test_auc,test_accuracy,best_accuracy,cover_mean_score,stego_mean_score
+cnn_lsb_picsum_residual_lsb,LSB,Picsum-100,2026,100,128,0.001,residual_lsb,16,0.8,0.5666666666666667,0.7666666666666667,0.041557542979717255,0.17217668890953064
+cnn_lsb_picsum_residual_lsb_seed2027,LSB,Picsum-100,2027,100,128,0.001,residual_lsb,11,0.7955555555555556,0.6,0.7666666666666667,0.04401775822043419,0.18069647252559662
+cnn_lsb_picsum_residual_lsb_seed2028,LSB,Picsum-100,2028,100,128,0.001,residual_lsb,18,0.9155555555555557,0.5666666666666667,0.8666666666666667,0.8624662756919861,0.9931552410125732

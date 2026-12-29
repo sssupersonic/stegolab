@@ -1,0 +1,12 @@
+{
+  "cover_variant_count": 25,
+  "positive_variant_count": 10,
+  "false_valid_count": 0,
+  "false_valid_rate": 0.0,
+  "false_attempt_count": 9,
+  "false_attempt_rate": 0.36,
+  "positive_success_count": 10,
+  "positive_success_rate": 1.0,
+  "presence_checkpoint": "E:\\毕设_小程序上线开发_20260428_150155\\outputs\\models\\cnn_cover_vs_stego_picsum_residual_lsb\\best_model.pt",
+  "family_checkpoint": "E:\\毕设_小程序上线开发_20260428_150155\\outputs\\models\\cnn_lsb_vs_dct_picsum\\best_model.pt"
+}

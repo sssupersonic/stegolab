@@ -1,0 +1,3 @@
+﻿experiment,method,dataset,num_pairs,best_epoch,test_auc,test_accuracy,best_accuracy,cover_mean_score,stego_mean_score,note
+cnn_lsb_picsum_residual_lsb,LSB,Picsum-100,100,16,0.8,0.5667,0.7667,0.0416,0.1722,primary_cnn_baseline_color_updated
+cnn_dct_picsum,DCT,Picsum-100,100,15,0.7556,0.6333,0.7333,0.5128,0.6971,primary_cnn_baseline_color
